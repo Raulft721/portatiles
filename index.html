@@ -571,12 +571,6 @@
   .g-top.bf { background: linear-gradient(90deg, #111, #ea580c); }
   .g-top.morado { background: linear-gradient(90deg, #6d28d9, #c4b5fd); }
   .guide-card.destacada { grid-column: 1 / -1; }
-  .bf-pill {
-    display: inline-block; margin: 4px 0 18px; padding: 8px 16px; border-radius: 999px;
-    background: #111; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
-  }
-  .bf-pill span { color: #fdba74; }
-  .bf-pill:hover { background: #2a2a2a; }
   .vs-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .vs-list a {
     display: block; background: var(--surface); border: 1px solid var(--line);
@@ -652,9 +646,6 @@
   <div class="eyebrow"><i></i>Comparador independiente · sin anuncios</div>
   <h1>Dos portátiles. <span>Una decisión clara.</span></h1>
   <p>Elige tu perfil, compara modelos reales y descubre cuál gana para estudiar, trabajar, jugar o moverte. Todo con el precio sobre la mesa.</p>
-  <!-- black-friday:inicio (quitar después del 30/11) -->
-  <a class="bf-pill" href="guias/black-friday-portatiles.html"><span>Black Friday 2026:</span> qué portátil comprar y a qué precio →</a>
-  <!-- black-friday:fin -->
 
   <div class="profiles" id="profiles" role="group" aria-label="Elige tu perfil de uso">
     <button class="chip" data-profile="estudio">Estudiante</button>
@@ -1433,17 +1424,6 @@
       <span class="hint">Compra con criterio</span>
     </div>
     <div class="guides">
-      <!-- black-friday:inicio (después del 30/11, quitar la clase destacada y moverla al final) -->
-      <a class="guide-card destacada" href="guias/black-friday-portatiles.html">
-        <div class="g-top bf"></div>
-        <div class="g-body">
-          <span class="g-kicker">Guía de compra · Black Friday 2026</span>
-          <h3>Black Friday: qué portátil comprar y a qué precio merece la pena</h3>
-          <p>Ocho recomendados por uso, el precio por debajo del cual cada uno es buena oferta y cómo detectar descuentos falsos.</p>
-          <span class="g-link">Leer guía →</span>
-        </div>
-      </a>
-      <!-- black-friday:fin -->
       <a class="guide-card" href="guias/mejor-portatil-estudiar.html">
         <div class="g-top"></div>
         <div class="g-body">
@@ -1462,7 +1442,7 @@
           <span class="g-link">Leer guía →</span>
         </div>
       </a>
-      <a class="guide-card destacada" href="guias/mejor-portatil-trabajar.html">
+      <a class="guide-card" href="guias/mejor-portatil-trabajar.html">
         <div class="g-top morado"></div>
         <div class="g-body">
           <span class="g-kicker">Guía de compra</span>
@@ -1486,6 +1466,15 @@
           <span class="g-kicker">Guía de compra</span>
           <h3>MacBook o Windows: cuál elegir según tu presupuesto</h3>
           <p>Cuatro duelos con el mismo dinero, de 799 € a más de 1.700 €: qué ganas y qué pierdes con cada uno.</p>
+          <span class="g-link">Leer guía →</span>
+        </div>
+      </a>
+      <a class="guide-card" href="guias/black-friday-portatiles.html">
+        <div class="g-top bf"></div>
+        <div class="g-body">
+          <span class="g-kicker">Guía de compra</span>
+          <h3>Black Friday: qué portátil comprar y a qué precio merece la pena</h3>
+          <p>Ocho recomendados por uso, el precio por debajo del cual cada uno es buena oferta y cómo detectar descuentos falsos.</p>
           <span class="g-link">Leer guía →</span>
         </div>
       </a>

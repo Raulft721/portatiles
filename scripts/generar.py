@@ -258,7 +258,7 @@ def compra_arriba(l):
 
 # Black Friday: aviso con el «precio objetivo» en cada ficha y la guía en el sitemap.
 # Después del Cyber Monday (30/11) se pone a False y se vuelve a generar.
-BLACK_FRIDAY = True
+BLACK_FRIDAY = False
 GUIA_BF = "guias/black-friday-portatiles.html"
 
 
