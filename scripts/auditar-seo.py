@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from generar import SITE, parse_laptops  # noqa: E402
+from generar import SITE, parse_laptops, urls_indexables  # noqa: E402
 
 INDEX = ROOT / "index.html"
 SITEMAP = ROOT / "sitemap.xml"
@@ -47,23 +47,7 @@ def load_laptops():
 
 def expected_pages(laptops):
     """URL publicada -> archivo local, solo para páginas indexables."""
-    pages = {
-        SITE: INDEX,
-        f"{SITE}guias/mejor-portatil-estudiar.html": ROOT / "guias" / "mejor-portatil-estudiar.html",
-        f"{SITE}guias/portatil-gaming-1000-euros.html": ROOT / "guias" / "portatil-gaming-1000-euros.html",
-        f"{SITE}guias/portatil-ligero.html": ROOT / "guias" / "portatil-ligero.html",
-        f"{SITE}guias/macbook-o-windows.html": ROOT / "guias" / "macbook-o-windows.html",
-        f"{SITE}guias/black-friday-portatiles.html": ROOT / "guias" / "black-friday-portatiles.html",
-        f"{SITE}guias/mejor-portatil-trabajar.html": ROOT / "guias" / "mejor-portatil-trabajar.html",
-        f"{SITE}metodologia.html": ROOT / "metodologia.html",
-        f"{SITE}sobre.html": ROOT / "sobre.html",
-        f"{SITE}contacto.html": ROOT / "contacto.html",
-    }
-    for laptop in laptops:
-        pages[f"{SITE}portatil/{laptop['slug']}.html"] = ROOT / "portatil" / f"{laptop['slug']}.html"
-    for vs in sorted((ROOT / "vs").glob("*.html")):
-        pages[f"{SITE}vs/{vs.name}"] = vs
-    return pages
+    return {u: ROOT / ruta for u, _, ruta in urls_indexables(laptops)}
 
 
 def first(pattern, text, flags=re.S):
@@ -192,6 +176,17 @@ def audit_sitemap(pages):
     return errors, warnings
 
 
+def audit_noindex(pages):
+    """Las fichas y comparativas fuera del sitemap deben llevar noindex."""
+    errors = []
+    for path in sorted([*(ROOT / "portatil").glob("*.html"), *(ROOT / "vs").glob("*.html")]):
+        if path not in pages.values():
+            robots = first(r'<meta name="robots" content="(.*?)"', path.read_text(encoding="utf-8"))
+            if not robots or "noindex" not in robots:
+                errors.append(f"{path.relative_to(ROOT)}: fuera del sitemap y sin noindex")
+    return errors, []
+
+
 def audit_not_found():
     errors, warnings = [], []
     if not NOT_FOUND.exists():
@@ -271,6 +266,7 @@ def main():
 
     for name, result in (
         ("sitemap", audit_sitemap(pages)),
+        ("noindex", audit_noindex(pages)),
         ("404", audit_not_found()),
         ("robots", audit_robots()),
     ):

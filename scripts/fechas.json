@@ -1,0 +1,326 @@
+{
+ "404.html": {
+  "fecha": "2026-11-09",
+  "hash": "5fa9c7df611b82b5"
+ },
+ "aviso-legal.html": {
+  "fecha": "2026-11-14",
+  "hash": "35eab0073348a80b"
+ },
+ "contacto.html": {
+  "fecha": "2026-11-14",
+  "hash": "945e80099c1b42cb"
+ },
+ "google31e7e416ceb60b06.html": {
+  "fecha": "2026-10-25",
+  "hash": "41812294eb23a99a"
+ },
+ "guias/black-friday-portatiles.html": {
+  "fecha": "2026-12-01",
+  "hash": "6e1bd27837ad2a0b"
+ },
+ "guias/macbook-o-windows.html": {
+  "fecha": "2026-11-30",
+  "hash": "8042cc039dd77354"
+ },
+ "guias/mejor-portatil-estudiar.html": {
+  "fecha": "2026-11-30",
+  "hash": "3e1b3bb88837f6b5"
+ },
+ "guias/mejor-portatil-trabajar.html": {
+  "fecha": "2026-12-01",
+  "hash": "1a900d0db1c0dda9"
+ },
+ "guias/portatil-gaming-1000-euros.html": {
+  "fecha": "2026-11-30",
+  "hash": "c33b8d4da6cb44ef"
+ },
+ "guias/portatil-ligero.html": {
+  "fecha": "2026-11-30",
+  "hash": "332087dba3780306"
+ },
+ "index.html": {
+  "fecha": "2026-12-01",
+  "hash": "5d8e05e493961f9c"
+ },
+ "metodologia.html": {
+  "fecha": "2026-11-14",
+  "hash": "3e958f1f7bd91a13"
+ },
+ "portatil/acer-aspire-5-15.html": {
+  "fecha": "2026-11-30",
+  "hash": "fcfb615fab4e8da1"
+ },
+ "portatil/acer-chromebook-plus-515.html": {
+  "fecha": "2026-11-30",
+  "hash": "4c6070097a4cd41e"
+ },
+ "portatil/acer-nitro-v-15.html": {
+  "fecha": "2026-11-30",
+  "hash": "b2ee77ed01d56fe2"
+ },
+ "portatil/acer-swift-go-14-ai.html": {
+  "fecha": "2026-11-30",
+  "hash": "11d40ea361c4e7c2"
+ },
+ "portatil/acer-swift-go-14.html": {
+  "fecha": "2026-11-30",
+  "hash": "c5870997c7033276"
+ },
+ "portatil/asus-rog-zephyrus-g14.html": {
+  "fecha": "2026-12-01",
+  "hash": "a56b1ec521deaa73"
+ },
+ "portatil/asus-tuf-gaming-a15.html": {
+  "fecha": "2026-11-30",
+  "hash": "8174c78a702ee388"
+ },
+ "portatil/asus-tuf-gaming-a16.html": {
+  "fecha": "2026-11-30",
+  "hash": "9318ad2e76581c7c"
+ },
+ "portatil/asus-vivobook-16.html": {
+  "fecha": "2026-11-30",
+  "hash": "7b8230be2114e666"
+ },
+ "portatil/asus-zenbook-14-oled.html": {
+  "fecha": "2026-11-30",
+  "hash": "8b9c33e53fd7f07c"
+ },
+ "portatil/dell-14-dc14250.html": {
+  "fecha": "2026-11-30",
+  "hash": "8710a7a168dc1e68"
+ },
+ "portatil/dell-xps-13.html": {
+  "fecha": "2026-12-01",
+  "hash": "3329859d43ea4058"
+ },
+ "portatil/hp-omnibook-5-14.html": {
+  "fecha": "2026-11-30",
+  "hash": "4c8f9d64c8c1beb6"
+ },
+ "portatil/hp-pavilion-aero-13.html": {
+  "fecha": "2026-11-30",
+  "hash": "2963bdd2ce5a4177"
+ },
+ "portatil/hp-victus-15.html": {
+  "fecha": "2026-11-30",
+  "hash": "fb87a4da72d164e6"
+ },
+ "portatil/lenovo-ideapad-slim-3-15.html": {
+  "fecha": "2026-11-30",
+  "hash": "b90759c7f9f5d562"
+ },
+ "portatil/lenovo-ideapad-slim-3-15irh10.html": {
+  "fecha": "2026-11-30",
+  "hash": "d7d5e3143c72d010"
+ },
+ "portatil/lenovo-ideapad-slim-5-13.html": {
+  "fecha": "2026-11-30",
+  "hash": "e96cf8999f2a0a2b"
+ },
+ "portatil/lenovo-loq-15.html": {
+  "fecha": "2026-11-30",
+  "hash": "821e53e498c21d1d"
+ },
+ "portatil/lenovo-loq-15irx10.html": {
+  "fecha": "2026-11-30",
+  "hash": "9dc7ddc35b74e5e2"
+ },
+ "portatil/lenovo-thinkpad-e14-gen-6.html": {
+  "fecha": "2026-11-30",
+  "hash": "fbc1662880692219"
+ },
+ "portatil/macbook-air-13-m4.html": {
+  "fecha": "2026-11-30",
+  "hash": "ca2fd48cbaa54e46"
+ },
+ "portatil/macbook-air-13-m5.html": {
+  "fecha": "2026-12-01",
+  "hash": "ff16ac0d450a7fe9"
+ },
+ "portatil/macbook-air-15-m5.html": {
+  "fecha": "2026-12-01",
+  "hash": "6f9635a652da9346"
+ },
+ "portatil/macbook-neo.html": {
+  "fecha": "2026-11-30",
+  "hash": "fb4cc5ec18950cc0"
+ },
+ "portatil/macbook-pro-14-m5-max.html": {
+  "fecha": "2026-11-30",
+  "hash": "8b3508b4e02b7318"
+ },
+ "portatil/macbook-pro-14-m5-pro.html": {
+  "fecha": "2026-11-30",
+  "hash": "ad946bff236f9492"
+ },
+ "portatil/macbook-pro-14-m5.html": {
+  "fecha": "2026-12-01",
+  "hash": "4189709b775e0898"
+ },
+ "portatil/macbook-pro-16-m5-max.html": {
+  "fecha": "2026-11-30",
+  "hash": "c7779276e212b714"
+ },
+ "portatil/macbook-pro-16-m5-pro.html": {
+  "fecha": "2026-11-30",
+  "hash": "f4c84b12f495d102"
+ },
+ "portatil/microsoft-surface-laptop-7.html": {
+  "fecha": "2026-12-01",
+  "hash": "e71e518ed35f41a9"
+ },
+ "portatil/microsoft-surface-laptop-8.html": {
+  "fecha": "2026-12-01",
+  "hash": "f9e02e7963526673"
+ },
+ "portatil/msi-thin-15.html": {
+  "fecha": "2026-11-30",
+  "hash": "82d22fc93545c394"
+ },
+ "portatil/samsung-galaxy-book4-pro.html": {
+  "fecha": "2026-12-01",
+  "hash": "ff459d578b95dbc0"
+ },
+ "portatil/samsung-galaxy-book5-pro-14.html": {
+  "fecha": "2026-12-01",
+  "hash": "d463f4a7a4f01fe8"
+ },
+ "sobre.html": {
+  "fecha": "2026-11-14",
+  "hash": "6f79d3cce3924f94"
+ },
+ "vs/acer-chromebook-plus-515-vs-lenovo-ideapad-slim-3-15.html": {
+  "fecha": "2026-11-30",
+  "hash": "a878e2989f5bf2b0"
+ },
+ "vs/acer-nitro-v-15-vs-lenovo-loq-15irx10.html": {
+  "fecha": "2026-11-30",
+  "hash": "0997b36f92d6c104"
+ },
+ "vs/acer-swift-go-14-vs-acer-swift-go-14-ai.html": {
+  "fecha": "2026-11-30",
+  "hash": "0c53d5877214c513"
+ },
+ "vs/acer-swift-go-14-vs-asus-zenbook-14-oled.html": {
+  "fecha": "2026-11-30",
+  "hash": "1b0d56e41a9b52c4"
+ },
+ "vs/asus-rog-zephyrus-g14-vs-asus-tuf-gaming-a16.html": {
+  "fecha": "2026-11-30",
+  "hash": "ac60194d31f371f7"
+ },
+ "vs/asus-tuf-gaming-a15-vs-acer-nitro-v-15.html": {
+  "fecha": "2026-11-30",
+  "hash": "773c0af1e48f6b03"
+ },
+ "vs/asus-zenbook-14-oled-vs-samsung-galaxy-book4-pro.html": {
+  "fecha": "2026-11-30",
+  "hash": "0e91d1271646c5cd"
+ },
+ "vs/dell-xps-13-vs-samsung-galaxy-book5-pro-14.html": {
+  "fecha": "2026-11-30",
+  "hash": "3a77b35f62b5fd35"
+ },
+ "vs/hp-pavilion-aero-13-vs-lenovo-ideapad-slim-5-13.html": {
+  "fecha": "2026-11-30",
+  "hash": "18160158f71780ce"
+ },
+ "vs/hp-victus-15-vs-asus-tuf-gaming-a15.html": {
+  "fecha": "2026-11-30",
+  "hash": "98d9f4fee440fc80"
+ },
+ "vs/hp-victus-15-vs-lenovo-loq-15.html": {
+  "fecha": "2026-11-30",
+  "hash": "2b81de5687ee6d6c"
+ },
+ "vs/lenovo-ideapad-slim-3-15-vs-acer-aspire-5-15.html": {
+  "fecha": "2026-11-30",
+  "hash": "d86926e44469e401"
+ },
+ "vs/lenovo-loq-15-vs-asus-tuf-gaming-a15.html": {
+  "fecha": "2026-11-30",
+  "hash": "8d23ea2f2121426a"
+ },
+ "vs/lenovo-loq-15-vs-lenovo-loq-15irx10.html": {
+  "fecha": "2026-11-30",
+  "hash": "f39f965f40203740"
+ },
+ "vs/lenovo-thinkpad-e14-gen-6-vs-hp-omnibook-5-14.html": {
+  "fecha": "2026-11-30",
+  "hash": "be51d109602b79fc"
+ },
+ "vs/macbook-air-13-m4-vs-asus-zenbook-14-oled.html": {
+  "fecha": "2026-11-30",
+  "hash": "488de440dd748e12"
+ },
+ "vs/macbook-air-13-m4-vs-dell-xps-13.html": {
+  "fecha": "2026-11-30",
+  "hash": "43c4d08308a48f31"
+ },
+ "vs/macbook-air-13-m4-vs-macbook-air-13-m5.html": {
+  "fecha": "2026-11-30",
+  "hash": "d92fdb360d85853d"
+ },
+ "vs/macbook-air-13-m4-vs-microsoft-surface-laptop-7.html": {
+  "fecha": "2026-11-30",
+  "hash": "ef09e6b366b254d3"
+ },
+ "vs/macbook-air-13-m5-vs-asus-zenbook-14-oled.html": {
+  "fecha": "2026-11-30",
+  "hash": "6de72e105b7af1c8"
+ },
+ "vs/macbook-air-13-m5-vs-dell-xps-13.html": {
+  "fecha": "2026-11-30",
+  "hash": "4f8c9d75192aece0"
+ },
+ "vs/macbook-air-13-m5-vs-macbook-air-15-m5.html": {
+  "fecha": "2026-11-30",
+  "hash": "9d81e0d6fc627f0b"
+ },
+ "vs/macbook-air-15-m5-vs-macbook-pro-14-m5.html": {
+  "fecha": "2026-11-30",
+  "hash": "b49adba4559f052b"
+ },
+ "vs/macbook-neo-vs-acer-swift-go-14.html": {
+  "fecha": "2026-11-30",
+  "hash": "a08eac47a45f8e39"
+ },
+ "vs/macbook-neo-vs-hp-pavilion-aero-13.html": {
+  "fecha": "2026-11-30",
+  "hash": "bb2af71ced6a0ee0"
+ },
+ "vs/macbook-neo-vs-macbook-air-13-m4.html": {
+  "fecha": "2026-11-30",
+  "hash": "f48c5ff690be6a1c"
+ },
+ "vs/macbook-pro-14-m5-vs-macbook-pro-14-m5-pro.html": {
+  "fecha": "2026-11-30",
+  "hash": "c2ef771a387b34d2"
+ },
+ "vs/microsoft-surface-laptop-7-vs-macbook-air-13-m5.html": {
+  "fecha": "2026-11-30",
+  "hash": "3eb5e713dfa1d1de"
+ },
+ "vs/microsoft-surface-laptop-7-vs-microsoft-surface-laptop-8.html": {
+  "fecha": "2026-12-01",
+  "hash": "df49a1168d03b008"
+ },
+ "vs/microsoft-surface-laptop-8-vs-asus-zenbook-14-oled.html": {
+  "fecha": "2026-12-01",
+  "hash": "6810ebaaacb99cc1"
+ },
+ "vs/microsoft-surface-laptop-8-vs-macbook-air-13-m5.html": {
+  "fecha": "2026-12-01",
+  "hash": "2724afea818cdc85"
+ },
+ "vs/msi-thin-15-vs-hp-victus-15.html": {
+  "fecha": "2026-11-30",
+  "hash": "9fc25d8fe1936907"
+ },
+ "vs/samsung-galaxy-book4-pro-vs-samsung-galaxy-book5-pro-14.html": {
+  "fecha": "2026-11-30",
+  "hash": "f4ac4b76cf87e526"
+ }
+}

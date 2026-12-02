@@ -19,6 +19,7 @@ Después de cambiar precios o modelos en index.html, vuelve a ejecutarlo.
 from __future__ import annotations
 
 import html
+import hashlib
 import json
 import math
 import re
@@ -1278,28 +1279,81 @@ def actualizar_conteos(source, laptops):
     return source
 
 
-def build_sitemap(laptops, hoy):
-    urls = [(SITE, "1.0"),
-            (f"{SITE}guias/mejor-portatil-estudiar.html", "0.8"),
-            (f"{SITE}guias/portatil-gaming-1000-euros.html", "0.8"),
-            (f"{SITE}guias/portatil-ligero.html", "0.8"),
-            (f"{SITE}guias/macbook-o-windows.html", "0.8"),
-            (f"{SITE}{GUIA_BF}", "0.8"),
-            (f"{SITE}guias/mejor-portatil-trabajar.html", "0.8"),
-            (f"{SITE}metodologia.html", "0.6"),
-            (f"{SITE}sobre.html", "0.5"),
-            (f"{SITE}contacto.html", "0.4")]
-    urls += [(f"{SITE}portatil/{l['slug']}.html", "0.7") for l in laptops]
+# Páginas generadas que se ofrecen a Google; el resto lleva «noindex, follow» y no va en el
+# sitemap, pero sigue en la web. Criterio (1/12/2026): recibieron clics o seguían indexadas.
+INDEX_FICHAS = {
+    "microsoft-surface-laptop-7", "samsung-galaxy-book5-pro-14", "samsung-galaxy-book4-pro",
+    "acer-swift-go-14-ai", "dell-14-dc14250", "lenovo-ideapad-slim-3-15irh10",
+    "macbook-pro-16-m5-max", "macbook-pro-14-m5", "macbook-air-15-m5", "macbook-air-13-m5",
+}
+INDEX_VS = {
+    ("acer-swift-go-14", "asus-zenbook-14-oled"), ("macbook-air-13-m5", "asus-zenbook-14-oled"),
+    ("macbook-air-13-m4", "asus-zenbook-14-oled"), ("macbook-air-13-m4", "macbook-air-13-m5"),
+    ("samsung-galaxy-book4-pro", "samsung-galaxy-book5-pro-14"),
+    ("acer-swift-go-14", "acer-swift-go-14-ai"), ("macbook-neo", "hp-pavilion-aero-13"),
+    ("macbook-air-13-m5", "dell-xps-13"),
+}
+ROBOTS_SI = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />'
+ROBOTS_NO = '<meta name="robots" content="noindex, follow" />'
+
+
+def urls_indexables(laptops):
+    """(url, prioridad, ruta local) de las páginas que van en el sitemap."""
+    paginas = [("", "1.0", "index.html")] + [(u, pr, u) for u, pr in (
+        ("guias/mejor-portatil-estudiar.html", "0.8"),
+        ("guias/portatil-gaming-1000-euros.html", "0.8"),
+        ("guias/portatil-ligero.html", "0.8"),
+        ("guias/macbook-o-windows.html", "0.8"),
+        (GUIA_BF, "0.8"),
+        ("guias/mejor-portatil-trabajar.html", "0.8"),
+        ("metodologia.html", "0.6"), ("sobre.html", "0.5"), ("contacto.html", "0.4"))]
     por = {l["slug"]: l for l in laptops}
-    urls += [(f"{SITE}vs/{vs_slug(por[a], por[b])}.html", "0.7") for a, b in VS_PAIRS]
+    if INDEX_FICHAS - set(por) or INDEX_VS - set(VS_PAIRS):
+        raise SystemExit("INDEX_FICHAS o INDEX_VS nombran páginas que no existen")
+    paginas += [(f"portatil/{x}.html", "0.7", f"portatil/{x}.html") for x in por if x in INDEX_FICHAS]
+    for a, b in VS_PAIRS:
+        if (a, b) in INDEX_VS:
+            ruta = f"vs/{vs_slug(por[a], por[b])}.html"
+            paginas.append((ruta, "0.7", ruta))
+    return [(SITE + u, pr, ruta) for u, pr, ruta in paginas]
+
+
+# Fecha del último cambio real de cada página: solo avanza si cambia el contenido.
+FECHAS = ROOT / "scripts" / "fechas.json"
+RE_FECHAS = re.compile(r'"dateModified": "[^"]*"|\d{1,2} de [a-z]+ de \d{4}|<meta name="robots"[^>]*>')
+
+
+def fecha_real(fechas, ruta, texto, hoy):
+    h = hashlib.sha256(RE_FECHAS.sub("", texto).encode("utf-8")).hexdigest()[:16]
+    if fechas.get(ruta, {}).get("hash") != h:
+        fechas[ruta] = {"hash": h, "fecha": hoy.isoformat()}
+    return date.fromisoformat(fechas[ruta]["fecha"])
+
+
+def escribir(ruta, construir, indexable, fechas, hoy):
+    texto = construir(fecha_real(fechas, ruta, construir(date(2000, 1, 1)), hoy))
+    if ROBOTS_SI not in texto:
+        raise SystemExit(f"{ruta}: no encuentro la etiqueta robots")
+    (ROOT / ruta).write_text(texto if indexable else texto.replace(ROBOTS_SI, ROBOTS_NO),
+                             encoding="utf-8", newline="\n")
+
+
+def build_sitemap(laptops, hoy, fechas):
+    urls = []
+    for u, p, ruta in urls_indexables(laptops):
+        if ruta.startswith(("portatil/", "vs/")):
+            d = date.fromisoformat(fechas[ruta]["fecha"])
+        else:
+            d = fecha_real(fechas, ruta, (ROOT / ruta).read_text(encoding="utf-8"), hoy)
+        urls.append((u, p, d))
     cuerpo = "\n".join(
         f"""  <url>
     <loc>{u}</loc>
-    <lastmod>{hoy.isoformat()}</lastmod>
+    <lastmod>{d.isoformat()}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>{p}</priority>
   </url>"""
-        for u, p in urls
+        for u, p, d in urls
     )
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -1371,6 +1425,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
 
     hoy = date.today()
+    fechas = json.loads(FECHAS.read_text(encoding="utf-8")) if FECHAS.exists() else {}
     source = INDEX.read_text(encoding="utf-8")
     laptops = parse_laptops(source)
 
@@ -1399,20 +1454,21 @@ def main():
     VS_DIR.mkdir(exist_ok=True)
     for sa, sb in VS_PAIRS:
         a, b = por[sa], por[sb]
-        (VS_DIR / f"{vs_slug(a, b)}.html").write_text(
-            build_vs(a, b, laptops, hoy), encoding="utf-8", newline="\n")
+        escribir(f"vs/{vs_slug(a, b)}.html", lambda d: build_vs(a, b, laptops, d),
+                 (sa, sb) in INDEX_VS, fechas, hoy)
 
     # Fichas
     FICHAS_DIR.mkdir(parents=True, exist_ok=True)
     for l in laptops:
-        (FICHAS_DIR / f"{l['slug']}.html").write_text(
-            build_ficha(l, laptops, hoy), encoding="utf-8", newline="\n")
+        escribir(f"portatil/{l['slug']}.html", lambda d: build_ficha(l, laptops, d),
+                 l["slug"] in INDEX_FICHAS, fechas, hoy)
 
     patch_guias(laptops)
 
     # Sitemap
-    (ROOT / "sitemap.xml").write_text(build_sitemap(laptops, hoy),
+    (ROOT / "sitemap.xml").write_text(build_sitemap(laptops, hoy, fechas),
                                       encoding="utf-8", newline="\n")
+    FECHAS.write_text(json.dumps(fechas, indent=1, sort_keys=True), encoding="utf-8", newline="\n")
 
     # Manifiesto para las imágenes sociales
     OG_DIR.mkdir(parents=True, exist_ok=True)

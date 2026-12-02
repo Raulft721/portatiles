@@ -102,8 +102,14 @@ caracteres.
 - **Comparativas `vs/`:** la lista de parejas está en `VS_PAIRS` de `generar.py`. Cada
   página sale de los datos (tabla, respuesta rápida y ventajas de cada modelo). Para añadir
   una, se añade la pareja y se vuelve a generar: sitemap, portada y fichas se actualizan solos.
-- **Guías nuevas:** hay que añadirlas a `build_sitemap` en `generar.py` y a
-  `expected_pages` en `scripts/auditar-seo.py`.
+- **Guías nuevas:** hay que añadirlas a `urls_indexables` en `generar.py` .
+
+## Páginas indexables
+
+`INDEX_FICHAS` e `INDEX_VS` en `generar.py` dicen qué fichas y comparativas se ofrecen a Google.
+Las demás llevan `noindex, follow` y no van en el sitemap, pero siguen en la web. Una página
+nueva no se indexa si no se añade ahí. `scripts/fechas.json` (versionado) guarda el hash de
+cada página para que `lastmod` y la fecha visible solo cambien cuando cambia el contenido.
 
 ## Black Friday
 
